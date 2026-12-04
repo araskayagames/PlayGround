@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f5e9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-size='32'%3E🌿%3C/text%3E%3C/svg%3E" />
+  <title>Little Grove — A Forest Merge Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Little Grove home"><span class="brand-mark">✿</span><span>little<span class="brand-light">grove</span></span></a>
+      <div class="top-actions">
+        <button class="icon-button" id="soundBtn" aria-label="Toggle sound" title="Sound on">♫</button>
+        <button class="icon-button" id="helpBtn" aria-label="How to play" title="How to play">?</button>
+      </div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR POCKET-SIZED WOODLAND</div>
+      <h1>Grow a little <em>grove.</em></h1>
+      <p>Merge the small things. Make something wonderful.</p>
+    </section>
+
+    <section class="game-layout" aria-label="Forest merge game">
+      <div class="play-column">
+        <div class="level-strip">
+          <div class="level-title"><span class="level-icon">☀</span><div><span class="label">CURRENT JOURNEY</span><strong id="levelName">The Meadow</strong></div></div>
+          <div class="level-badge">LEVEL <b id="levelValue">01</b></div>
+        </div>
+        <div class="board-frame">
+          <div class="board-topline"><span><i class="live-dot"></i> YOUR GROWING PATCH</span><span id="tileCount">0 / 9 spaces</span></div>
+          <div id="board" class="board" role="grid" aria-label="Merge board"></div>
+          <div class="board-hint" id="boardHint"><span class="hint-sparkle">✦</span> Select two matching plants to merge</div>
+        </div>
+        <div class="bottom-note"><span>🌿</span> A new patch of grass appears after every merge.</div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="score-card">
+          <div class="card-label">GROVE POINTS <span class="tiny-leaf">✿</span></div>
+          <div class="score-line"><span id="scoreValue">0</span><span class="score-target">/ <b id="targetValue">50</b></span></div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div><span id="progressMarker" class="progress-marker"></span></div>
+          <div class="progress-copy"><span>LEVEL PROGRESS</span><b id="progressPercent">0%</b></div>
+          <div class="next-merge"><span class="next-icon">↗</span><span>Next merge worth</span><strong id="nextValue">1 pt</strong></div>
+        </div>
+
+        <div class="recipe-card">
+          <div class="recipe-heading"><span>THE GROWING PATH</span><span class="recipe-flourish">✳</span></div>
+          <div class="recipe-list" id="recipeList"></div>
+        </div>
+
+        <div class="goal-card"><div class="goal-icon">🌲</div><div><strong>Grow your way</strong><p>Reach the score goal to open a new patch of woodland.</p></div></div>
+        <button class="restart-button" id="restartBtn"><span>↻</span> Start a fresh grove</button>
+      </aside>
+    </section>
+    <footer><span>TAKE YOUR TIME, LET THINGS GROW</span><span class="footer-leaf">❧</span><span>MADE FOR QUIET MOMENTS</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div class="modal-flower">✿</div><div class="eyebrow">A LITTLE GUIDE</div><h2 id="modalTitle">How to grow</h2>
+      <p>Tap one plant, then tap a matching plant to merge them. You can also drag a plant onto its match. Each merge earns points, and the next merge is worth twice as much.</p>
+      <div class="guide-flow"><span>🌱</span><b>+</b><span>🌱</span><b>→</b><span>🌿</span><b>→</b><span>🍃</span><b>→</b><span>🍋</span><b>→</b><span>🌲</span></div>
+      <p class="guide-small">Reach the grove-point goal to unlock a larger board and a new woodland level. Fresh grass arrives after every successful merge.</p>
+      <button class="modal-done" id="modalDone">Let's grow</button>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
